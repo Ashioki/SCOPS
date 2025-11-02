@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Mode</title>
+  <link rel="stylesheet" href="auto.css" />
+</head>
+
+<body>
+
+  <main class="wrap">
+    <h2 class="title">Mode Otomatis</h2>
+
+    <section class="card">
+      <h3>Sistem Otomatis Aktif</h3>
+      <p class="desc">
+        Sistem ini bekerja secara otomatis berdasarkan nilai sensor. 
+        Pompa dan kontrol pH akan menyesuaikan secara real-time tanpa perlu kendali manual.
+      </p>
+      <ul class="auto-list">
+        <li><span>Drain Pump:</span> Dikontrol otomatis oleh sensor ketinggian air</li>
+        <li><span>Fill Pump:</span> Menyala bila air di bawah batas minimum</li>
+        <li><span>pH Down / pH Up:</span> Bekerja bila nilai pH keluar dari ambang normal</li>
+        <li><span>DO Sensor:</span> Mengatur aerator bila oksigen terlarut rendah</li>
+      </ul>
+
+      <div class="auto-status">
+        <p>Status sistem: <span class="active">Aktif</span></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV (SAMA SEPERTI DASHBOARD & SETTINGS) -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="location.href='dashboard.html'">Dashboard</button>
+    <button class="nav-btn" onclick="location.href='chart/chart.html'">Charts</button>
+    <button class="nav-btn active" onclick="location.href='auto.html'">Auto</button>
+    <button class="nav-btn" onclick="location.href='setting.html'">Settings</button>
+  </nav>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+/* --- PALET WARNA BARU (LIGHT MODE) --- */
+:root {
+  --bg: #eef6fb;
+  --card-bg: #ffffff;
+  --primary-text: #333333;
+  --muted-text: #6fa4b1;
+  --accent-gradient: linear-gradient(90deg, #00eaff, #0084ff);
+  --inactive-bg: #f0f2f5;
+  --border-color: #e0e0e0;
+  --danger: #ff4f4f;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  background: var(--bg);
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--primary-text);
+}
+
+.wrap {
+  padding: 18px;
+  padding-bottom: 120px;
+}
+
+h2, h3, h4 {
+  margin: 0 0 12px 0;
+  color: #002a3a;
+  text-align: center;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: 16px;
+  margin-top: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== MODE SELECT ===== */
+.mode-select {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mode {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--inactive-bg);
+  border: 1px solid var(--border-color);
+  color: var(--muted-text);
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.mode.active {
+  background: var(--accent-gradient);
+  color: white;
+  font-weight: 600;
+  border-color: transparent;
+}
+
+/* ===== GRID KONTROL MANUAL ===== */
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ===== STYLE TOMBOL MANUAL ===== */
+.manual-btn {
+  background: var(--inactive-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 22px 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--muted-text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  height: 100px; /* Biar semua tombol sama tinggi */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.manual-btn:hover {
+  background: #e6ecf0;
+}
+
+.manual-btn.active {
+  background: linear-gradient(90deg, #00e0ff, #0099ff);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(0, 153, 255, 0.3);
+}
+
+.manual-btn .state {
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
+  font-weight: 700;
+  color: #a1adb9;
+}
+
+.manual-btn.active .state {
+  color: #fff;
+}
+
+/* ===== TOMBOL PENGADUK ===== */
+.manual-btn.stirrer {
+  grid-column: 1 / span 2; /* Tombol pengaduk lebar dua kolom */
+  height: 100px; /* Tetap sejajar tinggi dengan tombol lainnya */
+}
+
+/* ===== AUTO MODE ===== */
+.hidden {
+  display: none;
+}
+
+.auto-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.auto-list li {
+  background: var(--inactive-bg);
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.auto-list span {
+  color: #0084ff;
+  font-weight: 600;
+}
+
+.status {
+  text-align: left;
+  margin-top: 12px;
+}
+
+.online {
+  color: #00c896;
+  font-weight: bold;
+}
+
+/* ===== BUTTON BAHAYA ===== */
+.danger, .danger-outline {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.danger {
+  background: var(--danger);
+  border: none;
+  color: white;
+}
+
+.danger-outline {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+/* ===== NAVBAR ===== */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 8px;
+  border-radius: 40px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.12);
+}
+
+.nav-btn {
+  border: none;
+  background: none;
+  color: var(--muted-text);
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-weight: 500;
+}
+
+.nav-btn.active {
+  background: var(--accent-gradient);
+  color: white;
+  font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .manual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manual-btn.stirrer {
+    grid-column: 1;
+  }
+}

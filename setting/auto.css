@@ -1,0 +1,136 @@
+:root {
+  --accent: #12f7e0;
+  --muted: #6adbd5;
+  --bg: #031017;
+  --card: #052028;
+}
+
+/* GLOBAL */
+body {
+  background: var(--bg);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+.wrap {
+  padding: 18px;
+  padding-bottom: 120px;
+}
+
+h2.title {
+  text-align: center;
+  color: var(--accent);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(18, 247, 224, 0.15);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 20px;
+  box-shadow: 0 8px 30px rgba(18, 247, 224, 0.05);
+}
+
+.card h3 {
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.desc {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: justify;
+  line-height: 1.6;
+}
+
+.auto-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  font-size: 14px;
+  color: white;
+}
+
+.auto-list li {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(18, 247, 224, 0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.auto-list li span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.auto-status {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.auto-status .active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ===== BOTTOM NAV (SAMA DENGAN DASHBOARD) ===== */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  display: flex;
+  gap: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  padding: 10px 26px;
+  border-radius: 25px;
+  border: 1px solid rgba(18, 247, 224, 0.25);
+  z-index: 999;
+}
+
+.nav-btn {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-btn:hover {
+  color: var(--accent);
+}
+
+.nav-btn.active {
+  background: linear-gradient(90deg, var(--accent), #1b55ff);
+  color: #02121c;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(18, 247, 224, 0.6);
+}
+
+/* Ripple effect */
+.nav-btn::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scale(1);
+  transition: transform .45s, opacity .45s;
+}
+
+.nav-btn:active::after {
+  opacity: .35;
+  transform: scale(28);
+}

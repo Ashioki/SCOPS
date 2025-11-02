@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SCOPS Dashboard</title>
+  <link rel="stylesheet" href="/SCOPS/dashboard/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Digital-7&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="greet-box">
+      <h2 class="greet" id="greet">--</h2>
+      <p class="connected" id="connection-status">🟠 Checking...</p>
+      <p class="time" id="time-now">--</p>
+    </section>
+
+    <section class="sensor-container">
+      <div class="sensor-card">
+        <img src="/SCOPS/img/temperature.png" alt="Ikon Suhu">
+        <div><strong id="temp-value">--<span class="unit">°C</span></strong></div>
+      </div>
+
+      <div class="sensor-card">
+        <img src="/SCOPS/img/gas.png" alt="Ikon Gas">
+        <div><strong id="gas-value">--<span class="unit">PPM</span></strong></div>
+      </div>
+
+      <div class="sensor-card">
+        <img src="/SCOPS/img/PH.png" alt="Ikon pH">
+        <div><strong id="ph-value">--<span class="unit">pH</span></strong></div>
+      </div>
+
+      <div class="sensor-card">
+        <img src="/SCOPS/img/loadcell.png" alt="Ikon DO">
+        <div><strong id="do-value">--<span class="unit">mg/L</span></strong></div>
+      </div>
+      
+      <div class="sensor-card wide">
+        <img src="/SCOPS/img/DO.png" alt="Ikon Berat">
+        <div><strong id="level-value">--<span class="unit">Kg</span></strong></div>
+      </div>
+    </section>
+
+    <p class="section-title">⚡ Monitoring Sensor</p>
+    <p class="update">Terakhir diperbarui: <span id="lastUpdate">--:--:--</span></p>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active">Dashboard</button>
+    <button class="nav-btn" onclick="location.href='/SCOPS/chart/chart.html'">Charts</button>
+    <button class="nav-btn" onclick="location.href='/SCOPS/setting/setting.html'">Setting</button>
+  </nav>
+
+  <!-- module script -->
+  <script type="module" src="/SCOPS/dashboard/script.js"></script>
+</body>
+</html>

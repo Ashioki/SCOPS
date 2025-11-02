@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCOPS Settings</title>
+  <link rel="stylesheet" href="setting.css" />
+  
+</head>
+
+<body>
+
+  <main class="wrap">
+    <h2 class="title">Pengaturan Sistem</h2>
+
+    <!-- MODE KONTROL -->
+    <section class="card">
+      <h3>Mode Kontrol</h3>
+      <div class="mode-select">
+        <button class="mode active" id="manualBtn">Manual</button>
+        <button class="mode" id="autoBtn">Auto</button>
+      </div>
+    </section>
+
+    <!-- KONTROL MANUAL -->
+    <section class="card manual-controls" id="manualSection">
+      <h4>Kontrol Manual</h4>
+      <div class="manual-grid">
+        <button class="manual-btn" id="drain">
+          <span class="label">Water Pump</span>
+          <span class="state">OFF</span>
+        </button>
+        <button class="manual-btn" id="fill">
+          <span class="label">Em-4 Pump</span>
+          <span class="state">OFF</span>
+        </button>
+        <button class="manual-btn" id="phDown">
+          <span class="label"> Cooler </span>
+          <span class="state">OFF</span>
+        </button>
+        <button class="manual-btn" id="phUp">
+          <span class="label">Servo Air</span>
+          <span class="state">OFF</span>
+        </button>
+        <button class="manual-btn stirrer" id="stirrer">
+          <span class="label">Mixxing DC</span>
+          <span class="state">OFF</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MODE AUTO -->
+    <section class="card auto-controls hidden" id="autoSection">
+      <h4>Mode Otomatis</h4>
+      <p class="desc">
+        Sistem otomatis aktif. Semua pompa dan pH dikendalikan berdasarkan sensor secara real-time.
+      </p>
+      <ul class="auto-list">
+        <li><span>Stirrer:</span> Diaduk secara otomatis</li>
+        <li><span>Fill Pump:</span> Menyala bila air di bawah batas minimum</li>
+        <li><span>pH Down / pH Up:</span> Aktif bila pH keluar dari ambang batas</li>
+      </ul>
+      <p class="status">Status Sistem: <span id="systemStatus" class="online">Online</span></p>
+    </section>
+
+    <!-- DEVICE INFO -->
+    <section class="card">
+      <h3>Informasi Perangkat</h3>
+      <p class="info">Perangkat: <strong>ESP32-AQUA-01</strong></p>
+      <p class="info">Firmware: <strong>v1.0.0</strong></p>
+      <p class="info status">Status: <span id="deviceStatus" class="online">Online</span></p>
+
+      <button class="danger">Restart Device</button>
+      <button class="danger-outline">Factory Reset</button>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="location.href='/SCOPS/dashboard/dashboard.html'">Dashboard</button>
+    <button class="nav-btn" onclick="location.href='/SCOPS/chart/chart.html'">Charts</button>
+    <button class="nav-btn active" onclick="location.href='setting.html'">Settings</button>
+  </nav>
+
+</body>
+<script type="module" src="setting.js" defer></script>
+</html>

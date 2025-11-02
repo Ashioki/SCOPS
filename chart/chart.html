@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCOPS Charts</title>
+  <link rel="stylesheet" href="chart.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <main class="wrap">
+    <h2 class="title">📊 Grafik Sensor Realtime</h2>
+
+    <div id="loading" class="loading">Memuat data dari Firebase...</div>
+
+    <section class="card">
+      <h3>Sensor pH</h3>
+      <canvas id="phChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Sensor Suhu (°C)</h3>
+      <canvas id="tempChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Sensor Gas (PPM)</h3>
+      <canvas id="gasChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Sensor Berat (Kg)</h3>
+      <canvas id="doChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Sensor Tanah (%)</h3>
+      <canvas id="soilChart"></canvas>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="location.href='/SCOPS/dashboard/dashboard.html'">Dashboard</button>
+    <button class="nav-btn active" onclick="location.href='chart.html'">Charts</button>
+    <button class="nav-btn" onclick="location.href='/SCOPS/setting/setting.html'">Settings</button>
+  </nav>
+
+  <script type="module" src="chart.js"></script>
+</body>
+</html>
